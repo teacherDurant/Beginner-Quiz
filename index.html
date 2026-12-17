@@ -1,1 +1,1143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scratch 初階整合能力測驗</title>
+  <!-- 網頁分頁圖示 (Favicon) -->
+  <link rel="icon" type="image/png" href="maker-logo.png" />
+  <style>
+    :root {
+      --motion: #4C97FF;
+      --looks: #9966FF;
+      --sound: #CF63CF;
+      --events: #FFBF00;
+      --control: #FFAB19;
+      --sensing: #5CB1D6;
+      --variables: #FF8C1A;
+      --bg: #F4F7FC;
+      --card: #FFFFFF;
+      --text: #2D3748;
+      --muted: #64748B;
+      --success: #16A34A;
+      --danger: #DC2626;
+      --warning: #D97706;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(30, 41, 59, 0.08);
+    }
 
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* 頂部橫幅 */
+    .hero {
+      background: linear-gradient(135deg, var(--motion) 0%, var(--looks) 100%);
+      color: #fff;
+      padding: 28px 20px 44px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-logo {
+      display: block;
+      margin: 0 auto 14px;
+      max-height: 76px;
+      max-width: 240px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 6px 14px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      letter-spacing: 1px;
+    }
+    .hero p {
+      margin: 0 auto;
+      max-width: 680px;
+      font-size: 1rem;
+      opacity: 0.95;
+    }
+    .badge-row {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(4px);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: -24px auto 60px;
+      padding: 0 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 卡片樣式 */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 24px;
+      border-top: 6px solid var(--motion);
+    }
+    .card.events { border-top-color: var(--events); }
+    .card.looks { border-top-color: var(--looks); }
+    .card.control { border-top-color: var(--control); }
+    .card.sensing { border-top-color: var(--sensing); }
+    .card.variables { border-top-color: var(--variables); }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+    }
+    .section-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--motion);
+    }
+    .section-desc {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* 考生資料表單 */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #CBD5E1;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--motion);
+      box-shadow: 0 0 0 3px rgba(76, 151, 255, 0.2);
+    }
+    .required { color: var(--danger); margin-left: 4px; }
+
+    /* 按鈕 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, filter 0.15s, opacity 0.2s;
+      font-family: inherit;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--motion); color: #fff; }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-submit {
+      background: linear-gradient(135deg, var(--control), var(--variables));
+      color: #fff;
+      width: 100%;
+      padding: 16px;
+      font-size: 1.2rem;
+      box-shadow: 0 6px 16px rgba(255, 140, 26, 0.3);
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 2px solid #CBD5E1;
+    }
+    .btn-outline:hover { background: #F8FAFC; }
+
+    /* 題目區塊 */
+    .quiz-locked {
+      display: none;
+    }
+    .question-box {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+      transition: border-color 0.2s;
+    }
+    .question-box.unanswered {
+      border-color: var(--danger);
+      background: #FEF2F2;
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .q-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0;
+    }
+    .q-badge {
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* 選項樣式 */
+    .options-list {
+      display: grid;
+      gap: 10px;
+    }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: #fff;
+      border: 2px solid #E2E8F0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .option-label:hover {
+      border-color: var(--motion);
+      background: #F0F7FF;
+    }
+    .option-label input[type="radio"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--motion);
+      cursor: pointer;
+    }
+    .option-label.correct-opt {
+      border-color: var(--success);
+      background: #F0FDF4;
+    }
+    .option-label.wrong-opt {
+      border-color: var(--danger);
+      background: #FEF2F2;
+    }
+
+    /* Scratch 視覺偽積木樣式 */
+    .scratch-workspace {
+      background: #FFFFFF;
+      border: 2px dashed #CBD5E1;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 10px 0 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fff;
+      overflow-x: auto;
+    }
+    .sb-block {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin: 2px 0;
+      box-shadow: inset 0 -2px 0 rgba(0,0,0,0.18);
+      white-space: nowrap;
+    }
+    .sb-hat {
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      padding-top: 8px;
+    }
+    .sb-row { display: block; }
+    .sb-indent-1 { margin-left: 22px; border-left: 6px solid var(--control); padding-left: 8px; }
+    .sb-indent-2 { margin-left: 44px; border-left: 6px solid var(--control); padding-left: 8px; }
+    .sb-event { background: var(--events); color: #3D2B00; }
+    .sb-control { background: var(--control); }
+    .sb-motion { background: var(--motion); }
+    .sb-looks { background: var(--looks); }
+    .sb-sensing { background: var(--sensing); border-radius: 999px; padding: 2px 10px; font-size: 0.85rem; }
+    .sb-var { background: var(--variables); }
+    .sb-input {
+      background: #fff;
+      color: #333;
+      border-radius: 999px;
+      padding: 1px 8px;
+      margin: 0 3px;
+      font-weight: 700;
+    }
+
+    /* 模組 3 實作任務與檢核表 */
+    .mission-box {
+      background: linear-gradient(135deg, #FFF7ED, #FEF3C7);
+      border: 2px solid var(--control);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .mission-box h3 {
+      margin: 0 0 8px;
+      color: #B45309;
+    }
+    .mission-box ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border: 2px solid #E2E8F0;
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .check-item:hover { border-color: var(--sensing); background: #F0F9FF; }
+    .check-item input[type="checkbox"] {
+      margin-top: 4px;
+      transform: scale(1.25);
+      accent-color: var(--sensing);
+    }
+    .cat-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 6px;
+      color: #fff;
+      margin-left: 4px;
+    }
+
+    /* 解析回饋 */
+    .explanation {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+    .explanation.show { display: block; }
+    .explanation.is-correct {
+      background: #DCFCE7;
+      border-left: 5px solid var(--success);
+      color: #14532D;
+    }
+    .explanation.is-wrong {
+      background: #FEE2E2;
+      border-left: 5px solid var(--danger);
+      color: #7F1D1D;
+    }
+
+    /* 成績與診斷儀表板 */
+    #resultSection { display: none; }
+    .score-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: linear-gradient(135deg, #EFF6FF, #F5F3FF);
+      border: 2px solid #C7D2FE;
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+    .score-circle {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: var(--motion);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(76, 151, 255, 0.35);
+      flex-shrink: 0;
+    }
+    .score-circle .num { font-size: 2.2rem; line-height: 1; }
+    .score-circle .label { font-size: 0.85rem; opacity: 0.9; }
+
+    .status-box {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .status-sending { background: #FEF9C3; color: #854D0E; border: 1.5px solid #FDE047; }
+    .status-success { background: #DCFCE7; color: #166534; border: 1.5px solid #86EFAC; }
+    .status-error   { background: #FEE2E2; color: #991B1B; border: 1.5px solid #FCA5A5; }
+
+    /* 六大能力長條圖 */
+    .diag-list { display: grid; gap: 14px; margin: 16px 0 20px; }
+    .diag-item {
+      background: #F8FAFC;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #E2E8F0;
+    }
+    .diag-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+    .bar-track {
+      height: 14px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.6s ease;
+    }
+    .diag-note {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    /* 列印專用樣式 */
+    @media print {
+      body { background: #fff; }
+      .hero { background: #4C97FF !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .btn, #startBtn, #submitBtn { display: none !important; }
+      .card { box-shadow: none; border: 1px solid #CBD5E1; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <img src="maker-logo.png" alt="Maker Logo" class="hero-logo" />
+    <h1>🐱 Scratch 初階整合能力測驗</h1>
+    <p>不只是背積木名稱！透過觀念辨析、程式除錯與實作檢核，檢驗你的程式邏輯力。</p>
+    <div class="badge-row">
+      <span class="pill">模組 1：核心觀念（8 題）</span>
+      <span class="pill">模組 2：程式除錯（4 題）</span>
+      <span class="pill">模組 3：綜合實作檢核</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 考生資料卡片 -->
+    <section class="card events" id="studentInfoCard">
+      <h2 class="section-title">
+        <span class="section-tag" style="background: var(--events); color: #3D2B00;">步驟 1</span>
+        填寫基本資料
+      </h2>
+      <p class="section-desc">請先填寫班級、座號與姓名，按下「開始作答」即可展開測驗題目。</p>
+      <div class="info-grid">
+        <div class="form-group">
+          <label for="studentClass">班級<span class="required">*</span></label>
+          <input type="text" id="studentClass" placeholder="例如：501 或 五年甲班" required />
+        </div>
+        <div class="form-group">
+          <label for="studentSeat">座號<span class="required">*</span></label>
+          <input type="number" id="studentSeat" min="1" max="99" placeholder="例如：12" required />
+        </div>
+        <div class="form-group">
+          <label for="studentName">姓名<span class="required">*</span></label>
+          <input type="text" id="studentName" placeholder="請輸入真實姓名" required />
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary" id="startBtn">🚀 確認資料並開始作答</button>
+    </section>
+
+    <!-- 測驗主體（填完資料後解鎖） -->
+    <div id="quizBody" class="quiz-locked">
+
+      <!-- 成績與能力診斷報告（交卷後顯示於頂部方便查看） -->
+      <section class="card looks" id="resultSection">
+        <h2 class="section-title">
+          <span class="section-tag" style="background: var(--looks);">診斷報告</span>
+          自動批改結果與能力分析
+        </h2>
+
+        <div id="uploadStatus" class="status-box status-sending">
+          <span id="uploadStatusText">⏳ 正在將測驗結果傳送給老師...</span>
+          <button type="button" class="btn btn-outline" id="retryUploadBtn" style="display:none; padding: 6px 14px; font-size: 0.9rem;">🔄 重新傳送</button>
+        </div>
+
+        <div class="score-banner">
+          <div class="score-circle" id="scoreCircle">
+            <span class="num" id="finalScore">0</span>
+            <span class="label">/ 100 分</span>
+          </div>
+          <div style="flex: 1; min-width: 220px;">
+            <h3 id="scoreHeadline" style="margin: 0 0 6px;">測驗完成！</h3>
+            <p id="scoreSummary" style="margin: 0; color: var(--muted);"></p>
+          </div>
+        </div>
+
+        <h3 style="margin: 0 0 10px;">📊 六大核心能力診斷</h3>
+        <div class="diag-list" id="diagnosticList"></div>
+
+        <div class="action-bar">
+          <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ 列印 / 儲存 PDF 結果</button>
+          <button type="button" class="btn btn-outline" id="downloadBackupBtn">💾 下載作答紀錄檔（備援）</button>
+        </div>
+      </section>
+
+      <!-- 模組 1 -->
+      <section class="card">
+        <h2 class="section-title">
+          <span class="section-tag" style="background: var(--motion);">模組 1</span>
+          核心觀念辨析（共 8 題，每題 8 分）
+        </h2>
+        <p class="section-desc">請仔細閱讀題目與選項，選出最正確的答案。每題皆為單選題。</p>
+        <div id="module1Container"></div>
+      </section>
+
+      <!-- 模組 2 -->
+      <section class="card control">
+        <h2 class="section-title">
+          <span class="section-tag" style="background: var(--control);">模組 2</span>
+          程式除錯與邏輯推理（共 4 題，每題 9 分）
+        </h2>
+        <p class="section-desc">以下每段 Scratch 程式都藏著常見的邏輯 Bug！請化身小偵探，找出問題原因或正確的修正方法。</p>
+        <div id="module2Container"></div>
+      </section>
+
+      <!-- 模組 3 -->
+      <section class="card sensing">
+        <h2 class="section-title">
+          <span class="section-tag" style="background: var(--sensing);">模組 3</span>
+          綜合實作任務與自我檢核表（不計入扣分，紀錄於學習檔案）
+        </h2>
+        <p class="section-desc">完成下方實作挑戰後，請誠實勾選你已完成的功能項目，並寫下製作心得。</p>
+
+        <div class="mission-box">
+          <h3>🎮 綜合實作挑戰：《30 秒星際尋寶大作戰》</h3>
+          <p style="margin: 0;">請開啟 Scratch 建立一個小遊戲，達成以下玩法設計：</p>
+          <ul>
+            <li>玩家使用<strong>鍵盤方向鍵</strong>控制太空船（或自訂角色）在舞台上移動。</li>
+            <li>遊戲開始時倒數 <strong>30 秒</strong>，畫面上會出現「寶物（星星）」與「障礙物（隕石）」。</li>
+            <li>碰到寶物時<strong>加 1 分</strong>並讓寶物移到新位置；碰到障礙物時<strong>扣 1 分</strong>（或說出提示）。</li>
+            <li>倒數時間歸零時遊戲結束，根據最終分數顯示對應的過關／鼓勵訊息。</li>
+          </ul>
+        </div>
+
+        <h4 style="margin: 0 0 10px;">✅ 七大核心概念自我檢核（請勾選你在作品中成功實作的項目）</h4>
+        <div class="checklist-grid" id="checklistContainer"></div>
+
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label for="reflectionChallenge">💭 實作反思 1：在製作這個遊戲的過程中，你「遇到的最大困難」是什麼？</label>
+          <textarea id="reflectionChallenge" rows="3" placeholder="例如：一開始角色碰到星星時分數一次跳很多分，或是不知道怎麼讓時間每秒減 1..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="reflectionSolution">💡 實作反思 2：你最後是用什麼「解決方法」克服這個困難的？</label>
+          <textarea id="reflectionSolution" rows="3" placeholder="例如：在加分後加上『移到隨機位置』，並在倒數迴圈裡面補上『等待 1 秒』..."></textarea>
+        </div>
+      </section>
+
+      <!-- 交卷按鈕 -->
+      <button type="button" class="btn btn-submit" id="submitBtn">📩 交卷並自動批改</button>
+    </div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // Google Apps Script 網頁應用程式網址（已設定完成）
+    // =========================================================================
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzjUP-rhH9aTr5iQCqYzyyHGg8XF0zS9AfFjxTyDdulm9Pc44JGmbObzfOugTYZbYbGWA/exec";
+
+    // 六大能力面向定義與代表色
+    const DIMENSIONS = {
+      events:    { name: "事件",       color: "#EAB308" },
+      motion:    { name: "動作與座標", color: "#4C97FF" },
+      looks:     { name: "外觀與音效", color: "#9966FF" },
+      control:   { name: "迴圈與控制", color: "#FFAB19" },
+      sensing:   { name: "條件與偵測", color: "#5CB1D6" },
+      variables: { name: "變數與除錯", color: "#FF8C1A" }
+    };
+
+    // 題庫資料（共 12 題，滿分 100 分：模組1每題8分×8=64分；模組2每題9分×4=36分）
+    const QUESTIONS = [
+      // ----- 模組 1：核心觀念辨析（8 題） -----
+      {
+        id: "Q1",
+        module: 1,
+        points: 8,
+        dimension: "events",
+        title: "1. 小明想在「按下空白鍵」時啟動角色程式，並即時觀察角色在畫面上的演出效果。請問他應該從哪個積木類別找啟動積木，又該在哪個區域看到演出結果？",
+        options: [
+          "從「控制」類別找積木，在「程式編輯區」觀看演出結果",
+          "從「事件」類別找積木，在「舞台區」觀看演出結果",
+          "從「偵測」類別找積木，在「角色清單區」觀看演出結果",
+          "從「動作」類別找積木，在「積木清單區」觀看演出結果"
+        ],
+        answer: 1,
+        explanation: "「當空白鍵被按下」屬於黃色的「事件」類別，負責啟動程式；而角色實際移動、說話與互動的演出畫面會顯示在右上方的「舞台區」。"
+      },
+      {
+        id: "Q2",
+        module: 1,
+        points: 8,
+        dimension: "events",
+        title: "2. 關於 Scratch 的「事件驅動」概念（頂端圓弧形的帽子積木），下列哪一個敘述是正確的？",
+        options: [
+          "每個角色只能放一個「當綠旗被點擊」，不能同時放其他事件積木",
+          "只要把積木拖進程式編輯區，就算沒接在事件積木下方，按綠旗也會全部執行",
+          "除了點擊綠旗外，按下按鍵、點擊角色或接收到廣播訊息，都能作為程式的啟動入口",
+          "「廣播訊息」只能讓自己收到，無法用來通知其他角色開始動作"
+        ],
+        answer: 2,
+        explanation: "Scratch 支援多種事件入口，包括點擊綠旗、按下鍵盤、點擊角色、背景切換及接收廣播訊息，且同一個角色可以擁有多組並行的事件積木。"
+      },
+      {
+        id: "Q3",
+        module: 1,
+        points: 8,
+        dimension: "motion",
+        title: "3. Scratch 舞台中心點為 (0, 0)，x 範圍為 -240 到 240，y 範圍為 -180 到 180。若想讓角色定位到舞台「左上方」區域，下列哪組座標最合理？",
+        options: [
+          "(150, 120)",
+          "(-150, 120)",
+          "(-150, -120)",
+          "(-320, 260)"
+        ],
+        answer: 1,
+        explanation: "舞台左半邊的 x 座標為負數、上半邊的 y 座標為正數，因此左上方為 (-150, 120)。選項 (-320, 260) 已經超出舞台邊界範圍。"
+      },
+      {
+        id: "Q4",
+        module: 1,
+        points: 8,
+        dimension: "motion",
+        title: "4. 角色目前面向「0 度（正上方）」。如果分別執行「移動 10 點」與「x 改變 10」，角色會往哪個方向移動？",
+        options: [
+          "兩個積木都會讓角色往「正右方」移動",
+          "兩個積木都會讓角色往「正上方」移動",
+          "「移動 10 點」會往正上方移動，「x 改變 10」會往正右方移動",
+          "「移動 10 點」會往正右方移動，「x 改變 10」會往正上方移動"
+        ],
+        answer: 2,
+        explanation: "「移動 10 點」會依據角色目前面向的方向前進（面向正上方就往上走）；而「x 改變 10」不受面向方向影響，永遠固定往右移動。"
+      },
+      {
+        id: "Q5",
+        module: 1,
+        points: 8,
+        dimension: "looks",
+        title: "5. 遊戲中對寶物執行了外觀類別的「隱藏」積木後，下列哪一項敘述是正確的？",
+        options: [
+          "寶物角色已被永久刪除，必須重新匯入角色才能再次使用",
+          "寶物只是暫時不在舞台上顯示，它依然存在，之後可用「顯示」積木重新出現",
+          "角色一旦隱藏，它身上所有正在執行的程式都會立刻被迫停止",
+          "下次重新點擊綠旗時，Scratch 會自動把所有隱藏的角色變回顯示"
+        ],
+        answer: 1,
+        explanation: "「隱藏」只會讓角色暫時看不見，並不會刪除角色；且按下綠旗不會自動復原外觀，因此通常建議在綠旗下方視需求加上「顯示」積木進行初始化。"
+      },
+      {
+        id: "Q6",
+        module: 1,
+        points: 8,
+        dimension: "looks",
+        title: "6. 小華想讓角色「一邊播放 5 秒的背景歡呼聲，一邊同時切換造型跳舞」。在跳舞積木之前應該放哪一個音效積木？",
+        options: [
+          "「開始播放音效」，因為它不會卡住程式，會立刻接著執行後面的跳舞積木",
+          "「播放音效直到結束」，因為它會自動與後面的積木同時執行",
+          "兩個積木的效果完全一樣，放哪一個都能邊播音樂邊跳舞",
+          "「停止所有音效」，才能讓音效與造型同步切換"
+        ],
+        answer: 0,
+        explanation: "「播放音效直到結束」會讓程式停在該積木等整段聲音播完才往下走；若要邊播聲音邊執行後續動作，必須使用「開始播放音效」。"
+      },
+      {
+        id: "Q7",
+        module: 1,
+        points: 8,
+        dimension: "control",
+        title: "7. 關於「重複 10 次」與「重複無限次」兩種迴圈積木的差異，下列敘述何者正確？",
+        options: [
+          "「重複無限次」積木的底部可以繼續接其他積木，等它結束就會往下執行",
+          "「重複 10 次」跑完固定次數後就會結束迴圈，並繼續執行迴圈下方的積木",
+          "「重複無限次」就算不設停止條件，執行滿 100 次後也會自動停下來",
+          "如果想讓角色全程跟著滑鼠游標移動，應該優先使用「重複 10 次」"
+        ],
+        answer: 1,
+        explanation: "「重複 10 次」屬於固定次數迴圈，跑完後會繼續往下執行；「重複無限次」沒有底部接口，若沒有搭配「停止」積木或按紅色停止鈕，就會一直執行下去。"
+      },
+      {
+        id: "Q8",
+        module: 1,
+        points: 8,
+        dimension: "sensing",
+        title: "8. 「重複直到 <碰到邊緣?>」與「等待直到 <碰到邊緣?>」這兩個條件控制積木有什麼主要差別？",
+        options: [
+          "兩者功能完全相同，只是積木名稱不同",
+          "「等待直到」會在條件成立前，不斷重複執行裡面的動作積木",
+          "「重複直到」會在條件成立前持續執行迴圈內積木；「等待直到」則是暫停在該處，直到條件成立才繼續往下執行",
+          "「重複直到」是在條件成立後才開始重複，「等待直到」則是條件成立就立刻關閉遊戲"
+        ],
+        answer: 2,
+        explanation: "「重複直到」是迴圈結構，條件尚未成立前會反覆做裡面的事；「等待直到」是暫停式判斷，會卡在該行等待條件變成真（True）才放行。"
+      },
+
+      // ----- 模組 2：程式除錯與邏輯推理（4 題） -----
+      {
+        id: "Q9",
+        module: 2,
+        points: 9,
+        dimension: "sensing",
+        title: "9. 【偵測失效】小美寫了下方程式，但按下綠旗後，她移動角色去撞「炸彈」，角色卻完全沒反應。請問錯誤原因與正確修正方式為何？",
+        blocksHtml: `
+          <div class="sb-row"><span class="sb-block sb-hat sb-event">當 ⚑ 被點擊</span></div>
+          <div class="sb-row"><span class="sb-block sb-control">如果 <span class="sb-sensing">碰到 炸彈 ?</span> 那麼</span></div>
+          <div class="sb-row sb-indent-1"><span class="sb-block sb-looks">說出 <span class="sb-input">哎呀！炸到了！</span> <span class="sb-input">2</span> 秒</span></div>
+        `,
+        options: [
+          "因為「說出」的時間 2 秒太短，應該改成 10 秒才看得見",
+          "因為「如果...那麼」只會在按下綠旗的那一瞬間檢查一次，應該把它放進「重複無限次」迴圈內持續偵測",
+          "因為偵測積木不能放在綠旗底下，必須改用「當角色被點擊」",
+          "因為「炸彈」沒有設定變數，所以無法被偵測到"
+        ],
+        answer: 1,
+        explanation: "單獨放一個「如果...那麼」在綠旗底下，電腦只會在剛按綠旗的 0.01 秒內檢查一次就結束程式了！必須用「重複無限次」包起來，才會持續偵測碰撞。"
+      },
+      {
+        id: "Q10",
+        module: 2,
+        points: 9,
+        dimension: "variables",
+        title: "10. 【分數暴增】玩家碰到一顆「金幣」原本只想加 1 分，但螢幕上的分數卻在 1 秒內瞬間暴增到 40 多分！請問發生了什麼事，該如何修正？",
+        blocksHtml: `
+          <div class="sb-row"><span class="sb-block sb-hat sb-event">當 ⚑ 被點擊</span></div>
+          <div class="sb-row"><span class="sb-block sb-control">重複無限次</span></div>
+          <div class="sb-row sb-indent-1"><span class="sb-block sb-control">如果 <span class="sb-sensing">碰到 金幣 ?</span> 那麼</span></div>
+          <div class="sb-row sb-indent-2"><span class="sb-block sb-var">變數 <span class="sb-input">分數</span> 改變 <span class="sb-input">1</span></span></div>
+        `,
+        options: [
+          "因為「分數 改變 1」寫錯了，應該改成「分數 設為 1」",
+          "因為電腦執行迴圈速度極快，角色持續重疊在金幣上時會不斷加分；應在加分後讓金幣「移到隨機位置」或「隱藏」（或等待直到沒碰到）",
+          "因為「重複無限次」會自動把數值乘以 10，應該改用「重複 1 次」",
+          "因為變數名稱不能用中文，改成 Score 就不會暴增"
+        ],
+        answer: 1,
+        explanation: "迴圈每秒會執行約 30 次，只要角色停在金幣上，每一瞬間都會觸發加分。正確做法是在加分後立刻讓金幣隱藏、移到新位置，或加上「等待直到 <不成立 (碰到金幣?)>」。"
+      },
+      {
+        id: "Q11",
+        module: 2,
+        points: 9,
+        dimension: "control",
+        title: "11. 【倒數瞬間跳過】阿傑想用變數搭配「重複 10 次」簡化 10 秒倒數計時器，但按下綠旗後，角色瞬間就喊「時間到！」，完全沒看到倒數。請問少了哪個關鍵積木？",
+        blocksHtml: `
+          <div class="sb-row"><span class="sb-block sb-hat sb-event">當 ⚑ 被點擊</span></div>
+          <div class="sb-row"><span class="sb-block sb-var">變數 <span class="sb-input">剩餘時間</span> 設為 <span class="sb-input">10</span></span></div>
+          <div class="sb-row"><span class="sb-block sb-control">重複 <span class="sb-input">10</span> 次</span></div>
+          <div class="sb-row sb-indent-1"><span class="sb-block sb-var">變數 <span class="sb-input">剩餘時間</span> 改變 <span class="sb-input">-1</span></span></div>
+          <div class="sb-row"><span class="sb-block sb-looks">說出 <span class="sb-input">時間到！</span></span></div>
+        `,
+        options: [
+          "少了「重複無限次」，應該把「重複 10 次」換成「重複無限次」",
+          "在迴圈內部少了「等待 1 秒」，導致電腦不到一瞬間就把 10 次全部扣完了",
+          "少了「停止全部」，導致倒數變成負數",
+          "應該改成手寫 10 組「說出 10、說出 9...」，不能用變數與迴圈"
+        ],
+        answer: 1,
+        explanation: "用「變數＋迴圈」來做倒數是很好的簡化寫法，但電腦運算極快，必須在迴圈內加上「等待 1 秒」，才能真正達到每過 1 秒扣 1 的倒數效果。"
+      },
+      {
+        id: "Q12",
+        module: 2,
+        points: 9,
+        dimension: "variables",
+        title: "12. 【變數未歸零】第一局遊戲結束時玩家得了 15 分；但再次按下「綠旗」重玩第二局時，分數竟然從 15 分繼續往上加，沒有歸零！請問該如何修正？",
+        blocksHtml: `
+          <div class="sb-row"><span class="sb-block sb-hat sb-event">當 ⚑ 被點擊</span></div>
+          <div class="sb-row"><span class="sb-block sb-control">重複無限次</span></div>
+          <div class="sb-row sb-indent-1"><span class="sb-block sb-control">如果 <span class="sb-sensing">碰到 星星 ?</span> 那麼</span></div>
+          <div class="sb-row sb-indent-2"><span class="sb-block sb-var">變數 <span class="sb-input">分數</span> 改變 <span class="sb-input">1</span></span></div>
+          <div class="sb-row sb-indent-2"><span class="sb-block sb-event">廣播訊息 <span class="sb-input">星星重生</span></span></div>
+        `,
+        options: [
+          "在「當綠旗被點擊」正下方、進入迴圈之前，加上「變數 分數 設為 0」來初始化變數",
+          "把迴圈裡的「分數 改變 1」改成「分數 設為 0」",
+          "在「重複無限次」的裡面加上「分數 設為 0」",
+          "每次重玩前，手動把變數刪除再重新建立一個"
+        ],
+        answer: 0,
+        explanation: "Scratch 變數會保留上一次執行的數值，因此遊戲開始時（綠旗下方、迴圈之外）必須做好「初始化」，將分數設為 0。若放進重複無限次內，分數就會一直被歸零而無法累積。"
+      }
+    ];
+
+    // 模組 3 七大核心概念自我檢核清單
+    const CHECKLIST_ITEMS = [
+      { id: "c1", label: "遊戲開始與初始化（按綠旗重設位置與畫面）", cat: "事件", color: "#EAB308" },
+      { id: "c2", label: "角色移動（方向鍵順暢控制上下左右移動）", cat: "動作", color: "#4C97FF" },
+      { id: "c3", label: "角色對話與狀態（顯示／隱藏、說出訊息）", cat: "外觀", color: "#9966FF" },
+      { id: "c4", label: "碰撞偵測（正確判斷碰到寶物或障礙物）", cat: "偵測", color: "#5CB1D6" },
+      { id: "c5", label: "分數加減與初始化（開局歸零、得分不暴增）", cat: "變數", color: "#FF8C1A" },
+      { id: "c6", label: "倒數計時與循環（30 秒正確每秒遞減）", cat: "控制", color: "#FFAB19" },
+      { id: "c7", label: "遊戲結束與勝負判定（時間到停止並顯示結果）", cat: "條件判斷", color: "#16A34A" }
+    ];
+
+    let isSubmitted = false;
+    let lastSubmissionPayload = null;
+
+    // 渲染題目與檢核表
+    function renderQuiz() {
+      const m1 = document.getElementById("module1Container");
+      const m2 = document.getElementById("module2Container");
+
+      QUESTIONS.forEach((q) => {
+        const dim = DIMENSIONS[q.dimension];
+        const qDiv = document.createElement("div");
+        qDiv.className = "question-box";
+        qDiv.id = `box-${q.id}`;
+
+        const letters = ["A", "B", "C", "D"];
+        const optionsHtml = q.options.map((opt, idx) => `
+          <label class="option-label" id="opt-${q.id}-${idx}">
+            <input type="radio" name="${q.id}" value="${idx}" />
+            <span><strong>${letters[idx]}.</strong> ${opt}</span>
+          </label>
+        `).join("");
+
+        qDiv.innerHTML = `
+          <div class="q-header">
+            <p class="q-title">${q.title}</p>
+            <span class="q-badge" style="background:${dim.color}">${dim.name}・${q.points}分</span>
+          </div>
+          ${q.blocksHtml ? `<div class="scratch-workspace">${q.blocksHtml}</div>` : ""}
+          <div class="options-list">${optionsHtml}</div>
+          <div class="explanation" id="exp-${q.id}"></div>
+        `;
+
+        if (q.module === 1) m1.appendChild(qDiv);
+        else m2.appendChild(qDiv);
+      });
+
+      const clContainer = document.getElementById("checklistContainer");
+      CHECKLIST_ITEMS.forEach((item) => {
+        const label = document.createElement("label");
+        label.className = "check-item";
+        label.innerHTML = `
+          <input type="checkbox" name="checklist" value="${item.cat}：${item.label}" />
+          <span>
+            <strong>${item.label}</strong>
+            <span class="cat-tag" style="background:${item.color}">${item.cat}</span>
+          </span>
+        `;
+        clContainer.appendChild(label);
+      });
+    }
+
+    // 驗證基本資料並解鎖題目
+    document.getElementById("startBtn").addEventListener("click", () => {
+      const cls = document.getElementById("studentClass").value.trim();
+      const seat = document.getElementById("studentSeat").value.trim();
+      const name = document.getElementById("studentName").value.trim();
+
+      if (!cls || !seat || !name) {
+        alert("請先完整填寫「班級」、「座號」與「姓名」，才能開始作答喔！");
+        return;
+      }
+
+      const quizBody = document.getElementById("quizBody");
+      quizBody.classList.remove("quiz-locked");
+      document.getElementById("startBtn").textContent = "✅ 資料已確認，請繼續作答";
+      document.getElementById("startBtn").disabled = true;
+      quizBody.scrollIntoView({ behavior: "smooth" });
+    });
+
+    // 交卷與自動批改
+    document.getElementById("submitBtn").addEventListener("click", () => {
+      if (isSubmitted) return;
+
+      const cls = document.getElementById("studentClass").value.trim();
+      const seat = document.getElementById("studentSeat").value.trim();
+      const name = document.getElementById("studentName").value.trim();
+      if (!cls || !seat || !name) {
+        alert("請確認「班級」、「座號」與「姓名」都已填寫！");
+        document.getElementById("studentInfoCard").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
+      // 檢查是否有漏答題目
+      let firstUnanswered = null;
+      QUESTIONS.forEach((q) => {
+        const box = document.getElementById(`box-${q.id}`);
+        const checked = document.querySelector(`input[name="${q.id}"]:checked`);
+        if (!checked) {
+          box.classList.add("unanswered");
+          if (!firstUnanswered) firstUnanswered = box;
+        } else {
+          box.classList.remove("unanswered");
+        }
+      });
+
+      if (firstUnanswered) {
+        alert("模組 1 或模組 2 還有題目尚未作答喔！已為你標示紅框，請完成後再交卷。");
+        firstUnanswered.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      if (!confirm("確定要交卷嗎？交卷後將立即批改並傳送成績給老師，無法修改答案喔！")) {
+        return;
+      }
+
+      // 鎖定表單避免重複送出
+      isSubmitted = true;
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "✅ 已完成交卷與批改";
+      document.querySelectorAll("input, textarea").forEach(el => el.disabled = true);
+
+      // 計算分數與各面向統計
+      let totalScore = 0;
+      const wrongList = [];
+      const dimStats = {};
+      Object.keys(DIMENSIONS).forEach(k => dimStats[k] = { correct: 0, total: 0 });
+
+      QUESTIONS.forEach((q) => {
+        const selected = parseInt(document.querySelector(`input[name="${q.id}"]:checked`).value, 10);
+        const isCorrect = selected === q.answer;
+        dimStats[q.dimension].total += 1;
+
+        const expEl = document.getElementById(`exp-${q.id}`);
+        const correctOptEl = document.getElementById(`opt-${q.id}-${q.answer}`);
+        const selectedOptEl = document.getElementById(`opt-${q.id}-${selected}`);
+        const letters = ["A", "B", "C", "D"];
+
+        if (isCorrect) {
+          totalScore += q.points;
+          dimStats[q.dimension].correct += 1;
+          correctOptEl.classList.add("correct-opt");
+          expEl.className = "explanation show is-correct";
+          expEl.innerHTML = `✅ <strong>答對了！</strong> ${q.explanation}`;
+        } else {
+          wrongList.push(q.id);
+          selectedOptEl.classList.add("wrong-opt");
+          correctOptEl.classList.add("correct-opt");
+          expEl.className = "explanation show is-wrong";
+          expEl.innerHTML = `❌ <strong>答錯了！正確答案是 (${letters[q.answer]})。</strong><br>${q.explanation}`;
+        }
+      });
+
+      // 整理六大面向答對率與診斷圖表
+      const diagRates = {};
+      const diagListEl = document.getElementById("diagnosticList");
+      diagListEl.innerHTML = "";
+      const weakAreas = [];
+
+      Object.keys(DIMENSIONS).forEach((key) => {
+        const dim = DIMENSIONS[key];
+        const stat = dimStats[key];
+        const pct = Math.round((stat.correct / stat.total) * 100);
+        diagRates[dim.name] = `${pct}%`;
+
+        let statusNote = "🌟 表現優異，觀念非常紮實！";
+        let barColor = "#16A34A";
+        if (pct < 100 && pct >= 50) {
+          statusNote = "💡 已有基礎，建議複習下方錯題解析加強細節。";
+          barColor = "#D97706";
+          weakAreas.push(dim.name);
+        } else if (pct < 50) {
+          statusNote = "⚠️ 需要重點加強！建議重新練習此單元範例並請教老師。";
+          barColor = "#DC2626";
+          weakAreas.push(dim.name);
+        }
+
+        const item = document.createElement("div");
+        item.className = "diag-item";
+        item.innerHTML = `
+          <div class="diag-top">
+            <span>${dim.name}（答對 ${stat.correct} / ${stat.total} 題）</span>
+            <span style="color:${barColor}">${pct}%</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${pct}%; background:${barColor};"></div>
+          </div>
+          <div class="diag-note">${statusNote}</div>
+        `;
+        diagListEl.appendChild(item);
+      });
+
+      // 顯示總分摘要
+      document.getElementById("finalScore").textContent = totalScore;
+      const headline = document.getElementById("scoreHeadline");
+      const summary = document.getElementById("scoreSummary");
+      if (totalScore >= 90) {
+        headline.textContent = `🎉 太棒了，${name}！你是 Scratch 邏輯小達人！`;
+      } else if (totalScore >= 70) {
+        headline.textContent = `👍 表現不錯，${name}！大部分觀念都掌握了！`;
+      } else {
+        headline.textContent = `💪 繼續加油，${name}！看看下面的錯題解析會進步神速！`;
+      }
+      summary.textContent = weakAreas.length === 0
+        ? "六大核心能力全數滿分！可以放心挑戰進階專題囉。"
+        : `建議優先加強的單元：${weakAreas.join("、")}。請向下滑動查看詳細錯題解析。`;
+
+      // 收集模組 3 資料
+      const checkedItems = Array.from(document.querySelectorAll('input[name="checklist"]:checked')).map(cb => cb.value);
+      const challenge = document.getElementById("reflectionChallenge").value.trim() || "（未填寫）";
+      const solution = document.getElementById("reflectionSolution").value.trim() || "（未填寫）";
+
+      // 準備送往 Google Apps Script 的 JSON 資料
+      lastSubmissionPayload = {
+        className: cls,
+        seatNumber: seat,
+        studentName: name,
+        totalScore: totalScore,
+        rates: diagRates,
+        wrongQuestions: wrongList.length > 0 ? wrongList.join(", ") : "無（全對）",
+        checklistResult: checkedItems.length > 0
+          ? `完成 ${checkedItems.length}/7 項：` + checkedItems.map(s => s.split("：")[0]).join("、")
+          : "完成 0/7 項",
+        reflectionChallenge: challenge,
+        reflectionSolution: solution
+      };
+
+      // 顯示結果區並捲動至頂部
+      const resultSec = document.getElementById("resultSection");
+      resultSec.style.display = "block";
+      resultSec.scrollIntoView({ behavior: "smooth" });
+
+      // 傳送到 Google 試算表
+      sendToGoogleSheet(lastSubmissionPayload);
+    });
+
+    // 傳送資料到 GAS（使用 text/plain 避開 CORS preflight，後端照常 JSON.parse）
+    async function sendToGoogleSheet(payload) {
+      const statusBox = document.getElementById("uploadStatus");
+      const statusText = document.getElementById("uploadStatusText");
+      const retryBtn = document.getElementById("retryUploadBtn");
+
+      if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes("請替換成你的部署ID")) {
+        statusBox.className = "status-box status-error";
+        statusText.textContent = "⚠️ 尚未設定 Google Apps Script 網址（目前為本機批改模式，請使用下方「列印」或「下載備援檔」繳交）。";
+        return;
+      }
+
+      statusBox.className = "status-box status-sending";
+      statusText.textContent = "⏳ 正在將測驗結果自動繳交給老師，請稍候...";
+      retryBtn.style.display = "none";
+
+      try {
+        const response = await fetch(GAS_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+
+        if (result.status === "success") {
+          statusBox.className = "status-box status-success";
+          statusText.textContent = "✅ 已成功繳交給老師！成績與反思紀錄已寫入 Google 試算表。";
+        } else {
+          throw new Error(result.message || "伺服器回傳錯誤");
+        }
+      } catch (err) {
+        console.error("GAS 上傳失敗:", err);
+        statusBox.className = "status-box status-error";
+        statusText.textContent = "❌ 網路傳送失敗，請點擊右側「重新傳送」或使用「列印／下載備援檔」交給老師。";
+        retryBtn.style.display = "inline-flex";
+      }
+    }
+
+    document.getElementById("retryUploadBtn").addEventListener("click", () => {
+      if (lastSubmissionPayload) sendToGoogleSheet(lastSubmissionPayload);
+    });
+
+    // 備援：下載文字格式作答紀錄
+    document.getElementById("downloadBackupBtn").addEventListener("click", () => {
+      if (!lastSubmissionPayload) return;
+      const p = lastSubmissionPayload;
+      const content = [
+        "=== Scratch 初階整合測驗作答紀錄 ===",
+        `班級：${p.className}`,
+        `座號：${p.seatNumber}`,
+        `姓名：${p.studentName}`,
+        `總分：${p.totalScore} / 100`,
+        "--- 六大能力答對率 ---",
+        ...Object.entries(p.rates).map(([k, v]) => `${k}：${v}`),
+        `錯題清單：${p.wrongQuestions}`,
+        `模組 3 自我檢核：${p.checklistResult}`,
+        `遇到的最大困難：${p.reflectionChallenge}`,
+        `解決方法：${p.reflectionSolution}`
+      ].join("\n");
+
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Scratch測驗_${p.className}_${p.seatNumber}_${p.studentName}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // 初始化頁面
+    renderQuiz();
+  </script>
+</body>
+</html>
